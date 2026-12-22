@@ -1,0 +1,19 @@
+# Settings for the link checker (lychee, https://lychee.cli.rs),
+# used by .github/workflows/check-links.yml.
+
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+
+# Publishers, Google Scholar and LinkedIn often refuse automated requests
+# (403 Forbidden, 429 Too Many Requests, LinkedIn's 999) even when the link works.
+# Counting those as OK avoids false alarms; real dead links (404, 410, DNS errors) still fail.
+accept = ["200..=299", "403", "429", "999"]
+
+# Some sites only answer normally to browser-like requests.
+user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+# Links to skip entirely (regular expressions). Add any that cause false alarms, e.g.
+#   "^https://www\\.example-publisher\\.com/"
+exclude = []
