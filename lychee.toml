@@ -16,4 +16,7 @@ user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Ge
 
 # Links to skip entirely (regular expressions). Add any that cause false alarms, e.g.
 #   "^https://www\\.example-publisher\\.com/"
-exclude = []
+exclude = [
+  # Server omits its intermediate certificate; browsers cope, lychee does not.
+  "^https://cmrx\\.chihucloud\\.com/",
+]
