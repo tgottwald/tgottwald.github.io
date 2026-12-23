@@ -21,13 +21,13 @@ const EXCLUDE = new Set([".git", ".github", ".claude", "_site", "scripts", "node
 
 // 1. Copy the site
 fs.rmSync(OUT, { recursive: true, force: true });
-fs.cpSync(ROOT, OUT, {
-  recursive: true,
-  filter: (src) => {
-    const rel = path.relative(ROOT, src);
-    return rel === "" || !EXCLUDE.has(rel.split(path.sep)[0]);
+fs.mkdirSync(OUT);
+// Copy entry by entry: cpSync refuses to copy a folder into its own subfolder.
+for (const entry of fs.readdirSync(ROOT)) {
+  if (!EXCLUDE.has(entry)) {
+    fs.cpSync(path.join(ROOT, entry), path.join(OUT, entry), { recursive: true });
   }
-});
+}
 
 // 2. Read settings from js/config.js (it assigns window.SITE)
 const sandbox = { window: {} };
